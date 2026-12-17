@@ -1,0 +1,14 @@
+.transition-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: opacity 800ms ease-in-out;
+}
+
+.transition-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}

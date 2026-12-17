@@ -1,0 +1,47 @@
+@using ForeverNow.Engine
+@using ForeverNow.Models
+@using ForeverNow.Components.Chapters
+@inject SceneManager Scenes
+@implements IDisposable
+
+<div class="transition-overlay @(Scenes.IsTransitioning ? "active" : "")">
+</div>
+
+@switch (Scenes.CurrentChapter)
+{
+    case Chapter.Amnesia:
+        <Amnesia />
+        break;
+        
+    default:
+        <h1>@Scenes.CurrentChapter</h1>
+
+        <button @onclick="Scenes.PreviousAsync"
+                disabled="@Scenes.IsTransitioning">
+            Previous
+        </button>
+
+        <button @onclick="Scenes.NextAsync"
+                disabled="@Scenes.IsTransitioning">
+            Next
+        </button>
+        break;
+}
+
+
+@code {
+    protected override void OnInitialized()
+    {
+        Scenes.OnSceneChange += Refresh;
+    }
+
+    private void Refresh()
+    {
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        Scenes.OnSceneChange -= Refresh;
+    }
+}

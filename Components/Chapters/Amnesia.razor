@@ -1,0 +1,112 @@
+@using ForeverNow.Engine
+@using ForeverNow.Components.FX
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+@inject SceneManager Scenes
+
+<section class="amnesia">
+
+    <div class="background @(_isOpening ? "approaching" : "")"></div>
+
+    <div class="gate @(_isOpening ? "opened" : "")">
+
+        @foreach (var side in new[] { "left", "right" })
+        {
+            <div class="door door-@side">
+                <div class="door-face"></div>
+                <div class="door-back"></div>
+                <div class="door-edge edge-inner"></div>
+                <div class="door-edge edge-outer"></div>
+                <div class="door-cap cap-top"></div>
+                <div class="door-cap cap-bottom"></div>
+            </div>
+        }
+
+    </div>
+
+    <div class="gate-shadow @(_isOpening ? "opened" : "")">
+    </div>
+
+    <div class="fog fog-one"></div>
+    <div class="fog fog-two"></div>
+    <div class="vignette"></div>
+
+    <ParticleSystem />
+
+    <main class="intro @(_hideIntro ? "hidden" : "")">
+
+        <span class="chapter-label">
+            PROLOGUE — AMNESIA
+        </span>
+
+        <h1>Forever Now</h1>
+
+        <div class="ornament">✦</div>
+
+        <p>A world your puppy made for you.</p>
+
+        <button class="enter-button"
+                @onclick="EnterAsync"
+                disabled="@_hideIntro">
+            Enter
+        </button>
+
+        <span class="date">19 · XII · 2026</span>
+
+    </main>
+</section>
+
+@code {
+    private IJSObjectReference? _audio;
+
+    private bool _isOpening;
+    private bool _hideIntro;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _audio = await JS.InvokeAsync<IJSObjectReference>(
+                "import", "./js/audio.js"
+            );
+        }
+    }
+
+    private async Task EnterAsync()
+    {
+        if (_isOpening || _hideIntro)
+            return;
+
+        _hideIntro = true;
+        StateHasChanged();
+
+        try
+        {
+            if (_audio is not null)
+            {
+                await _audio.InvokeVoidAsync(
+                    "playSound",
+                    "assets/sfx/door_opening.mp3",
+                    0.8
+                );
+            }
+            else
+            {
+                Console.WriteLine("Audio module is not loaded!");
+            }
+        }
+        catch (JSException ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+
+        await Task.Delay(700);
+
+        _isOpening = true;
+        StateHasChanged();
+
+        await Task.Delay(6000);
+
+        await Scenes.NextAsync();
+    }
+}
