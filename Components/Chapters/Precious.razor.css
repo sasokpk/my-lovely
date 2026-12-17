@@ -1,0 +1,89 @@
+.precious {
+    position: relative;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    overflow: hidden;
+    color: #e4d8de;
+    background: radial-gradient(ellipse at 50% 35%, #39202c, #130d13 55%, #070609);
+}
+
+.room-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, #a34a5733, transparent 60%);
+}
+
+.chapter-title, .gallery, .counter {
+    position: relative;
+}
+
+.chapter-title {
+    text-align: center;
+}
+
+.chapter-title span, .counter {
+    font-size: .75rem;
+    letter-spacing: .3em;
+    color: #b6a2af;
+}
+
+.chapter-title h1 {
+    margin: .25rem 0 0;
+    font-family: "Cinzel", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+}
+
+.gallery {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(.5rem, 2vw, 2rem);
+    width: 100%;
+}
+
+.frame {
+    width: min(60vw, 780px);
+    height: min(52vh, 560px);
+    padding: clamp(8px, 1.4vw, 20px);
+    background: linear-gradient(135deg, #6c6069, #d0c3ca 18%, #51454e 40%, #a596a0 65%, #3b3038);
+    border: 2px solid #8e7d89;
+    box-shadow: 0 20px 55px #000b, 0 0 35px #ae73832b;
+}
+
+.frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #100b10;
+}
+
+.nav-arrow {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #8c7785;
+    border-radius: 50%;
+    background: #1c131c;
+    color: #e5d6df;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s, box-shadow .2s;
+}
+
+.nav-arrow:hover {
+    background: #422638;
+    box-shadow: 0 0 18px #b77c9255;
+}
+
+@media (max-width: 600px) {
+    .frame { width: 70vw; height: 42vh; }
+    .nav-arrow { width: 34px; height: 34px; font-size: 1.5rem; }
+}

@@ -1,0 +1,43 @@
+<section class="precious">
+    <div class="room-glow"></div>
+
+    <header class="chapter-title">
+        <span>CHAPTER II</span>
+        <h1>Precious</h1>
+    </header>
+
+    <div class="gallery">
+        <button class="nav-arrow" @onclick="PreviousPhoto" aria-label="Предыдущее фото">‹</button>
+
+        <div class="frame">
+            <img src="@_photos[_index]" alt="Воспоминание @(_index + 1)" />
+        </div>
+
+        <button class="nav-arrow" @onclick="NextPhoto" aria-label="Следующее фото">›</button>
+    </div>
+
+    <div class="counter">
+        @((_index + 1).ToString("00")) / @_photos.Length.ToString("00")
+    </div>
+</section>
+
+@code {
+    private int _index = 0;
+
+    private readonly string[] _photos =
+    [
+        "assets/images/precious/01.webp",
+        "assets/images/precious/02.webp",
+        "assets/images/precious/03.webp"
+    ];
+
+    private void NextPhoto()
+    {
+        _index = (_index + 1) % _photos.Length;
+    }
+
+    private void PreviousPhoto()
+    {
+        _index = (_index - 1 + _photos.Length) % _photos.Length;
+    }
+}
